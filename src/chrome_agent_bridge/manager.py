@@ -20,7 +20,7 @@ from urllib.request import urlopen
 from .paths import BridgePaths, ProfilePaths
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
     from pathlib import Path
 
 START_TIMEOUT_SECONDS = 15
@@ -117,7 +117,7 @@ class BridgeStatus:
 
 
 @contextmanager
-def profile_lock(lock_file: Path) -> Iterator[None]:
+def profile_lock(lock_file: Path) -> Generator[None]:
     """Serialize short state transitions for one profile."""
     descriptor = os.open(lock_file, os.O_CREAT | os.O_RDWR, 0o600)
     try:
